@@ -1,5 +1,6 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
+import { Suspense } from 'react';
 import './globals.css';
 import Navbar from '@/components/Navbar';
 import Sidebar from '@/components/Sidebar';
@@ -19,8 +20,12 @@ export const metadata: Metadata = {
   description: 'Find your dream home with Goal Marketing & Property Management. We specialize in luxury apartments, villas, and commercial properties in Addis Ababa. "We Don\'t Sell What We Don\'t Believe In!"',
   keywords: ['Real Estate Addis Ababa', 'Addis Ababa Properties', 'Luxury Homes Ethiopia', 'Goal Marketing', 'Property Management Ethiopia'],
   authors: [{ name: 'Goal Marketing' }],
-  viewport: 'width=device-width, initial-scale=1',
   robots: 'index, follow',
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
 };
 
 export default function RootLayout({
@@ -33,7 +38,9 @@ export default function RootLayout({
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased font-sans`}>
         <Navbar />
         <div className="flex">
-          <Sidebar />
+          <Suspense fallback={null}>
+            <Sidebar />
+          </Suspense>
           <main className="min-h-screen pt-20 bg-background flex-1">
             {children}
           </main>
