@@ -42,8 +42,8 @@ const Navbar = () => {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-between h-20 items-center">
                     <div className="flex-shrink-0 flex items-center">
-                        <Link href="/" className="text-xl font-bold tracking-tight text-black">
-                            Goal Mktg & Prop Mngt
+                        <Link href="/" className="text-lg font-bold tracking-tight text-black">
+                            Goal Marketing & Property Management
                         </Link>
                     </div>
 

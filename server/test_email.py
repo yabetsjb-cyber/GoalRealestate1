@@ -30,7 +30,7 @@ def test_email_config():
     password_masked = "*" * len(settings.EMAIL_HOST_PASSWORD) if settings.EMAIL_HOST_PASSWORD else "NONE"
     print(f"   Host Password: {password_masked} ({password_status})")
     
-    print(f"\n🎯 Recipient: goalrealestatemarketingtrading@gmail.com")
+    print(f"\n🎯 Recipient: {settings.EMAIL_HOST_USER}")
     
     print("\n" + "=" * 60)
     print("SENDING TEST EMAIL...")
@@ -41,13 +41,13 @@ def test_email_config():
             subject='Test Email - Real Estate Platform',
             message='This is a test email from your Real Estate Platform contact form.\n\nIf you receive this, your email configuration is working correctly!',
             from_email=settings.EMAIL_HOST_USER,
-            recipient_list=['goalrealestatemarketingtrading@gmail.com'],
+            recipient_list=[settings.EMAIL_HOST_USER],
             fail_silently=False
         )
         
         print("\n✅ SUCCESS! Email sent successfully!")
         print(f"   Number of emails sent: {result}")
-        print("\n💡 Check the inbox at: goalrealestatemarketingtrading@gmail.com")
+        print(f"\n💡 Check the inbox at: {settings.EMAIL_HOST_USER}")
         print("   (Also check spam/junk folder)")
         
     except Exception as e:

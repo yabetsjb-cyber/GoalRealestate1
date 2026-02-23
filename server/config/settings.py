@@ -208,22 +208,14 @@ CORS_ALLOWED_ORIGIN_REGEXES = [
 
 CORS_ALLOW_ALL_ORIGINS = DEBUG # Only allow all in debug/development
 
-# Email Backend Settings
+# Email Backend Settings (Configurable via environment variables)
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = env.int('EMAIL_PORT', default=465)
+EMAIL_USE_SSL = env.bool('EMAIL_USE_SSL', default=True)
+EMAIL_USE_TLS = env.bool('EMAIL_USE_TLS', default=False)
 
-# Option 1: SSL on port 465 (currently active)
-EMAIL_PORT = 465
-EMAIL_USE_SSL = True
-EMAIL_USE_TLS = False
-
-# Option 2: TLS on port 587 (alternative if SSL fails)
-# Uncomment these and comment out the SSL settings above if you have connection issues
-# EMAIL_PORT = 587
-# EMAIL_USE_SSL = False
-# EMAIL_USE_TLS = True
-
-EMAIL_HOST_USER = 'goalrealestatemarketingtrading@gmail.com'
+EMAIL_HOST_USER = env('EMAIL_HOST_USER', default='goalrealestatemarketingtrading@gmail.com')
 
 # Email Settings
 EMAIL_HOST_PASSWORD = env('EMAIL_HOST_PASSWORD', default='')

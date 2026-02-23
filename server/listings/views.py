@@ -88,7 +88,7 @@ Message:
 Sent from Goal Marketing Real Estate Platform
                         """,
                         from_email=settings.EMAIL_HOST_USER,
-                        recipient_list=['goalrealestatemarketingtrading@gmail.com'],
+                        recipient_list=[settings.EMAIL_HOST_USER],
                         fail_silently=False
                     )
                     logger.info("Email sent successfully for contact ID: %s", contact.id)

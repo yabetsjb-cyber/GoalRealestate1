@@ -4,9 +4,9 @@
  */
 
 export const CONTACT_INFO = {
-    companyName: 'Goal Marketing & Property Management',
+    companyName: 'Goal Marketing and Property Management',
     companyShortName: 'Goal Mktg & Prop Mngt',
-    brandName: 'Goal Real Estate',
+    brandName: 'Goal Marketing & Property Management',
     motto: {
         en: "We don't sell what we don't believe in!",
         am: 'የማናምንበትን አንሸጥም!',
