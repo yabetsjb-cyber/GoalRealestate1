@@ -23,8 +23,12 @@ export PYTHONPATH=$PYTHONPATH:$(pwd)/server
 $PYTHON -m pip install -r server/requirements.txt || echo "Pip skip"
 
 # Migrations & Static
-$PYTHON server/manage.py migrate --noinput || echo "Migrate failed"
-$PYTHON server/manage.py collectstatic --noinput || echo "Collectstatic failed"
+cd server
+echo "Running migrations..."
+$PYTHON manage.py migrate --noinput || echo "Migrate failed"
+echo "Collecting static files..."
+$PYTHON manage.py collectstatic --noinput --clear || echo "Collectstatic failed"
+cd ..
 
 # Seed
 $PYTHON server/seed_data.py || echo "Seed failed"
