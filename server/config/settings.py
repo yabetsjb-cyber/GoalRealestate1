@@ -110,8 +110,18 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
+# Database configuration
+DATABASE_URL = env('DATABASE_URL', default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}")
+
+# Robust check for scheme (Railway sometimes provides URLs without the prefix in some contexts, or users skip it)
+if DATABASE_URL and not DATABASE_URL.startswith(('postgres://', 'postgresql://', 'mysql://', 'sqlite://', 'oracle://')):
+    # If it looks like a hostname (contains a dot or dash) and no scheme, assume postgres for Railway
+    if '.' in DATABASE_URL or '-' in DATABASE_URL:
+        # Default to postgresql for common Railway connection strings
+        DATABASE_URL = f"postgresql://{DATABASE_URL}"
+
 DATABASES = {
-    'default': env.db('DATABASE_URL', default='sqlite:///' + str(BASE_DIR / 'db.sqlite3'))
+    'default': env.db_url(DATABASE_URL) if DATABASE_URL else env.db('DATABASE_URL', default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}")
 }
 
 
