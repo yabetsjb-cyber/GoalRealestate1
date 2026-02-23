@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Goal Marketing and Property Management | Premium Properties in Addis Ababa',
+  title: 'Goal Marketing and Property Management',
   description: 'Find your dream home with Goal Marketing & Property Management. We specialize in luxury apartments, villas, and commercial properties in Addis Ababa. "We Don\'t Sell What We Don\'t Believe In!"',
   keywords: ['Real Estate Addis Ababa', 'Addis Ababa Properties', 'Luxury Homes Ethiopia', 'Goal Marketing', 'Property Management Ethiopia'],
   authors: [{ name: 'Goal Marketing' }],
