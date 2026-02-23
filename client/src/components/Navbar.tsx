@@ -77,6 +77,9 @@ const Navbar = () => {
             {isOpen && (
                 <div className="lg:hidden bg-white border-b border-gray-100">
                     <div className="px-6 pt-6 pb-12 space-y-4">
+                        <div className="mb-6 md:hidden">
+                            <SearchBar placeholder="Search properties..." />
+                        </div>
                         <Link href="/" onClick={toggleMenu} className="block px-4 py-3 rounded-xl text-lg font-bold text-gray-700 hover:bg-blue-50 hover:text-blue-600">
                             Home
                         </Link>
