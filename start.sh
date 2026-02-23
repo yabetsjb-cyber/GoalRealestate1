@@ -31,6 +31,8 @@ $PYTHON server/manage.py migrate --noinput
 
 # Collect static files
 echo "Collecting static files..."
+rm -rf server/staticfiles
+mkdir -p server/staticfiles
 $PYTHON server/manage.py collectstatic --noinput
 
 # Seed initial data (properties, blog posts, etc.)

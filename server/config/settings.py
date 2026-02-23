@@ -39,6 +39,12 @@ SECRET_KEY = env('SECRET_KEY')
 DEBUG = env('DEBUG')
 
 ALLOWED_HOSTS = env.list('ALLOWED_HOSTS', default=['localhost', '127.0.0.1'])
+# Allow Vercel domains in production
+if not DEBUG:
+    ALLOWED_HOSTS.append('.vercel.app')
+    # Add any specific railway domain here if known
+    # ALLOWED_HOSTS.append('.up.railway.app')
+
 if not DEBUG and ALLOWED_HOSTS == ['localhost', '127.0.0.1']:
     raise ValueError("ALLOWED_HOSTS must be explicitly set in production! Set it in your .env or environment variables.")
 
@@ -47,6 +53,8 @@ CSRF_TRUSTED_ORIGINS = env.list('CSRF_TRUSTED_ORIGINS', default=[])
 # Automatically add https versions of ALLOWED_HOSTS (excluding locals) if not explicitly set
 if not CSRF_TRUSTED_ORIGINS:
     CSRF_TRUSTED_ORIGINS = [f"https://{host}" for host in ALLOWED_HOSTS if host not in ['localhost', '127.0.0.1']]
+    # Also explicitly add the user's Vercel domain for safety
+    CSRF_TRUSTED_ORIGINS.append('https://goal-realestate1.vercel.app')
 
 
 
@@ -161,13 +169,13 @@ STORAGES = {
         "BACKEND": "django.core.files.storage.FileSystemStorage",
     },
     "staticfiles": {
-        "BACKEND": "whitenoise.storage.CompressedStaticFilesStorage",
+        "BACKEND": "whitenoise.storage.StaticFilesStorage",
     },
 }
 
 # Legacy settings for compatibility with apps like django-cloudinary-storage
 DEFAULT_FILE_STORAGE = "django.core.files.storage.FileSystemStorage"
-STATICFILES_STORAGE = "whitenoise.storage.CompressedStaticFilesStorage"
+STATICFILES_STORAGE = "whitenoise.storage.StaticFilesStorage"
 
 # Use Cloudinary for media in production
 if not DEBUG:
@@ -188,6 +196,7 @@ CLOUDINARY_STORAGE = {
 CORS_ALLOWED_ORIGINS = env.list('CORS_ALLOWED_ORIGINS', default=[
     "http://localhost:3000",
     "http://127.0.0.1:3000",
+    "https://goal-realestate1.vercel.app",
 ])
 
 CORS_ALLOW_ALL_ORIGINS = DEBUG # Only allow all in debug/development
