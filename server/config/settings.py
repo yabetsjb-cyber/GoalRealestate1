@@ -25,7 +25,8 @@ env = environ.Env(
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Read .env file
-environ.Env.read_env(os.path.join(BASE_DIR, '.env'))
+ENV_FILE = os.getenv('ENV_FILE', '.env')
+environ.Env.read_env(os.path.join(BASE_DIR, ENV_FILE))
 
 
 
@@ -41,10 +42,6 @@ DEBUG = env('DEBUG')
 ALLOWED_HOSTS = env.list('ALLOWED_HOSTS', default=['localhost', '127.0.0.1'])
 # Always allow common hosting domains for convenience
 ALLOWED_HOSTS.extend(['.vercel.app', '.up.railway.app'])
-
-# Log the hosts for debugging
-print(f"DEBUG: {DEBUG}")
-print(f"ALLOWED_HOSTS: {ALLOWED_HOSTS}")
 
 # CSRF settings for production
 CSRF_TRUSTED_ORIGINS = env.list('CSRF_TRUSTED_ORIGINS', default=[])
