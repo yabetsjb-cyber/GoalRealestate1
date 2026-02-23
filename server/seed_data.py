@@ -45,23 +45,34 @@ def get_image_file(url, slug):
 def seed_data():
     print("Starting seed for Goal Marketing...")
     
-    # 1. Get or create admin user
-    admin, created = User.objects.get_or_create(username='admin')
-    if created:
-        admin_password = os.environ.get('DJANGO_SUPERUSER_PASSWORD', None)
+    # 1. Get or create admin user from environment variables
+    admin_user = os.environ.get('ADMIN_USERNAME', 'admin')
+    admin_email = os.environ.get('ADMIN_EMAIL', 'admin@goalmarketing.com')
+    admin_password = os.environ.get('ADMIN_PASSWORD', None)
+
+    if not User.objects.filter(username=admin_user).exists():
+        print(f"Creating superuser: {admin_user}...")
         if admin_password:
-            admin.set_password(admin_password)
+            user = User.objects.create_superuser(
+                username=admin_user,
+                email=admin_email,
+                password=admin_password
+            )
+            print(f"Superuser '{admin_user}' created successfully.")
         else:
-            # Generate a random password and print it (for first-time setup only)
+            # Fallback to random password if none provided
             import secrets
-            admin_password = secrets.token_urlsafe(16)
-            admin.set_password(admin_password)
-            print(f"⚠️  Generated admin password: {admin_password}")
-            print(f"   Save this password! It won't be shown again.")
-        admin.is_staff = True
-        admin.is_superuser = True
-        admin.save()
-        print("Admin user created.")
+            temp_password = secrets.token_urlsafe(16)
+            user = User.objects.create_superuser(
+                username=admin_user,
+                email=admin_email,
+                password=temp_password
+            )
+            print(f"⚠️  No ADMIN_PASSWORD found. Generated temporary password: {temp_password}")
+    else:
+        print(f"Superuser '{admin_user}' already exists. Skipping creation.")
+    
+    admin = User.objects.get(username=admin_user)
 
     # Only seed if database is empty (prevents wiping real data on redeploy)
     if Listing.objects.count() > 0:

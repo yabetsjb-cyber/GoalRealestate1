@@ -63,15 +63,14 @@ The frontend is optimized for deployment on [Vercel](https://vercel.com/).
 
 ## 4. Setting a Custom Admin (Superuser)
 
-To create your own admin account on Railway:
+To create your own admin account automatically without using the terminal:
 
 1. **Open Railway Dashboard**: Go to your project.
 2. **Select Backend Service**: Click on your Django service.
-3. **Open Terminal**: Click on the **"Deployment"** tab, find the latest successful deployment, and click the **"Console"** (or Terminal) icon.
-4. **Run the Command**:
-   ```bash
-   python manage.py createsuperuser
-   ```
-5. **Follow Prompts**: Enter your desired username, email, and a secure password.
+3. **Configure Variables**: Go to the **"Variables"** tab and add:
+   - `ADMIN_USERNAME`: Your desired username (e.g., `yabets`).
+   - `ADMIN_EMAIL`: Your email address.
+   - `ADMIN_PASSWORD`: A secure password.
+4. **Deploy**: Railway will automatically detect these and create the account on the next successful deployment.
 
-Once created, you can log in at `https://your-backend.up.railway.app/admin/` with your new credentials.
+Once created, you can log in at `https://your-backend.up.railway.app/admin/`.
