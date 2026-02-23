@@ -217,7 +217,8 @@ EMAIL_USE_TLS = env.bool('EMAIL_USE_TLS', default=False)
 
 EMAIL_HOST_USER = env('EMAIL_HOST_USER', default='goalrealestatemarketingtrading@gmail.com')
 
-# Email Settings
+# Recipient for contact form notifications
+CONTACT_EMAIL = env('CONTACT_EMAIL', default=EMAIL_HOST_USER)
 EMAIL_HOST_PASSWORD = env('EMAIL_HOST_PASSWORD', default='')
 
 # Production Security Settings

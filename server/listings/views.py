@@ -68,12 +68,12 @@ class ContactCreateView(APIView):
             contact.save()
             logger.info("Contact saved to database (ID: %s)", contact.id)
             
-            # Send email in background thread
-            def send_email_thread():
-                try:
-                    send_mail(
-                        subject=f'New Inquiry: {subject}',
-                        message=f"""
+            # Send email synchronously (more reliable in environments like Railway/Vercel)
+            try:
+                recipient = getattr(settings, 'CONTACT_EMAIL', settings.EMAIL_HOST_USER)
+                send_mail(
+                    subject=f'New Inquiry: {subject}',
+                    message=f"""
 New Contact Form Submission
 
 Name: {data.get('name', 'N/A')}
@@ -86,16 +86,15 @@ Message:
 
 ---
 Sent from Goal Marketing Real Estate Platform
-                        """,
-                        from_email=settings.EMAIL_HOST_USER,
-                        recipient_list=[settings.EMAIL_HOST_USER],
-                        fail_silently=False
-                    )
-                    logger.info("Email sent successfully for contact ID: %s", contact.id)
-                except Exception as e:
-                    logger.error("Email failed for contact ID %s: %s", contact.id, str(e), exc_info=True)
-
-            threading.Thread(target=send_email_thread).start()
+                    """,
+                    from_email=settings.EMAIL_HOST_USER,
+                    recipient_list=[recipient],
+                    fail_silently=False
+                )
+                logger.info("Email sent successfully for contact ID: %s", contact.id)
+            except Exception as e:
+                logger.error("Email failed for contact ID %s: %s", contact.id, str(e), exc_info=True)
+                # We still return success since the contact was saved, but log the error
                 
             return Response({
                 'success': 'Message sent successfully',
