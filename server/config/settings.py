@@ -39,11 +39,10 @@ SECRET_KEY = env('SECRET_KEY')
 DEBUG = env('DEBUG')
 
 ALLOWED_HOSTS = env.list('ALLOWED_HOSTS', default=['localhost', '127.0.0.1'])
-# Allow Vercel domains in production
-if not DEBUG:
-    ALLOWED_HOSTS.append('.vercel.app')
-    # Add any specific railway domain here if known
-    # ALLOWED_HOSTS.append('.up.railway.app')
+# Always allow Vercel domains for accessibility
+ALLOWED_HOSTS.append('.vercel.app')
+# Add any specific railway domain here if known
+# ALLOWED_HOSTS.append('.up.railway.app')
 
 if not DEBUG and ALLOWED_HOSTS == ['localhost', '127.0.0.1']:
     raise ValueError("ALLOWED_HOSTS must be explicitly set in production! Set it in your .env or environment variables.")
@@ -198,6 +197,10 @@ CORS_ALLOWED_ORIGINS = env.list('CORS_ALLOWED_ORIGINS', default=[
     "http://127.0.0.1:3000",
     "https://goal-realestate1.vercel.app",
 ])
+# Add Vercel wildcard to CORS_ALLOWED_ORIGIN_REGEXES if needed for preview matches
+CORS_ALLOWED_ORIGIN_REGEXES = [
+    r"^https:\/\/.*\.vercel\.app$",
+]
 
 CORS_ALLOW_ALL_ORIGINS = DEBUG # Only allow all in debug/development
 
