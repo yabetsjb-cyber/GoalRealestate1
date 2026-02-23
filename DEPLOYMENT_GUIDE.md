@@ -30,6 +30,8 @@ The backend is configured to be deployed on [Railway](https://railway.app/).
 > **Environment Variables are Required**:
 > - You **must** set `SECRET_KEY` in the Railway dashboard.
 > - You **must** add a PostgreSQL database to your Railway project to get the `DATABASE_URL` automatically.
+> - **CORS**: Ensure `CORS_ALLOWED_ORIGINS` includes the full URL (e.g., `https://your-frontend.vercel.app`).
+> - **Cloudinary**: Ensure `CLOUDINARY_CLOUD_NAME` is exactly your Cloudinary "Cloud Name" and NOT a rule name or placeholder.
 > - Ensure `DEBUG` is set to `False` for production.
 
 ---

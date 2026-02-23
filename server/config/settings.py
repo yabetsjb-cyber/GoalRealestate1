@@ -189,11 +189,19 @@ CLOUDINARY_STORAGE = {
 
 
 # CORS
-CORS_ALLOWED_ORIGINS = env.list('CORS_ALLOWED_ORIGINS', default=[
+_cors_origins = env.list('CORS_ALLOWED_ORIGINS', default=[
     "http://localhost:3000",
     "http://127.0.0.1:3000",
     "https://goal-realestate1.vercel.app",
 ])
+# Sanitize: Ensure all origins start with http:// or https://
+CORS_ALLOWED_ORIGINS = []
+for origin in _cors_origins:
+    origin = origin.strip()
+    if origin and not origin.startswith(('http://', 'https://')):
+        CORS_ALLOWED_ORIGINS.append(f"https://{origin}")
+    elif origin:
+        CORS_ALLOWED_ORIGINS.append(origin)
 # Add Vercel wildcard to CORS_ALLOWED_ORIGIN_REGEXES if needed for preview matches
 CORS_ALLOWED_ORIGIN_REGEXES = [
     r"^https:\/\/.*\.vercel\.app$",
