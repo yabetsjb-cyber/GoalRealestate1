@@ -6,7 +6,8 @@ from django.core.files.base import ContentFile
 from django.utils.text import slugify
 
 # Add the server directory to sys.path
-sys.path.append('/home/code/Desktop/real-estate-platform/server')
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+sys.path.append(BASE_DIR)
 
 # Set up Django environment
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings')
@@ -48,17 +49,27 @@ def seed_data():
     # 1. Get or create admin user
     admin, created = User.objects.get_or_create(username='admin')
     if created:
-        admin.set_password('adminpass')
+        admin_password = os.environ.get('DJANGO_SUPERUSER_PASSWORD', None)
+        if admin_password:
+            admin.set_password(admin_password)
+        else:
+            # Generate a random password and print it (for first-time setup only)
+            import secrets
+            admin_password = secrets.token_urlsafe(16)
+            admin.set_password(admin_password)
+            print(f"⚠️  Generated admin password: {admin_password}")
+            print(f"   Save this password! It won't be shown again.")
         admin.is_staff = True
         admin.is_superuser = True
         admin.save()
         print("Admin user created.")
 
-    # Clear existing data to avoid duplicates with old names
-    Listing.objects.all().delete()
-    BlogPost.objects.all().delete()
-    Testimonial.objects.all().delete()
-    print("Cleared existing data.")
+    # Only seed if database is empty (prevents wiping real data on redeploy)
+    if Listing.objects.count() > 0:
+        print("Database already has data. Skipping seed.")
+        return
+
+    print("Database is empty. Seeding sample data...")
 
     # 2. Sample Ethiopian Listings
     sample_listings = [

@@ -15,8 +15,8 @@ class Listing(models.Model):
         TOWNHOUSE = 'Townhouse'
         LAND = 'Land'
 
-    realtor = models.ForeignKey(User, on_delete=models.DO_NOTHING)
-    slug = models.SlugField(max_length=200, unique=True, blank=True)
+    realtor = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True)
+    slug = models.SlugField(max_length=200, blank=True)
     title = models.CharField(max_length=150)
     address = models.CharField(max_length=150)
     city = models.CharField(max_length=100)
@@ -50,16 +50,6 @@ class Listing(models.Model):
     def save(self, *args, **kwargs):
         if not self.slug:
             self.slug = slugify(self.title)
-        
-        # Check if slug is unique
-        original_slug = self.slug
-        queryset = Listing.objects.exclude(pk=self.pk)
-        counter = 1
-        
-        while queryset.filter(slug=self.slug).exists():
-            self.slug = f'{original_slug}-{counter}'
-            counter += 1
-            
         super().save(*args, **kwargs)
 
 class Contact(models.Model):

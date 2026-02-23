@@ -15,14 +15,15 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path, include, re_path
-from django.views.generic import TemplateView
+from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
+from django.http import JsonResponse
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/listings/', include('listings.urls')),
     path('api/blog/', include('blog.urls')),
     path('api/testimonials/', include('testimonials.urls')),
+    path('health/', lambda request: JsonResponse({'status': 'ok'})),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

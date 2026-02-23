@@ -13,14 +13,14 @@ class ListingSerializer(serializers.ModelSerializer):
         """Safely get realtor username"""
         try:
             return obj.realtor.username if obj.realtor else 'Unknown'
-        except:
+        except (AttributeError, Exception):
             return 'Unknown'
     
     def get_realtor_email(self, obj):
         """Safely get realtor email"""
         try:
             return obj.realtor.email if obj.realtor else ''
-        except:
+        except (AttributeError, Exception):
             return ''
 
 class ContactSerializer(serializers.ModelSerializer):

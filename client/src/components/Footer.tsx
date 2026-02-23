@@ -1,5 +1,6 @@
 
 import Link from 'next/link';
+import { CONTACT_INFO } from '@/lib/constants';
 
 const Footer = () => {
     return (
@@ -8,12 +9,12 @@ const Footer = () => {
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
                     <div className="col-span-1 md:col-span-2">
                         <Link href="/" className="text-2xl font-bold mb-4 block">
-                            Goal Real Estate
+                            {CONTACT_INFO.brandName}
                         </Link>
                         <p className="text-gray-400 max-w-md">
-                            Goal Real Estate Marketing & Property Management. <br />
-                            We don't sell what we don't believe in! <br />
-                            የማናምንበትን አንሸጥም!
+                            {CONTACT_INFO.companyName} <br />
+                            {CONTACT_INFO.motto.en} <br />
+                            {CONTACT_INFO.motto.am}
                         </p>
                     </div>
                     <div>
@@ -28,9 +29,9 @@ const Footer = () => {
                     <div>
                         <h4 className="text-lg font-bold mb-4">Contact Info</h4>
                         <ul className="space-y-2 text-gray-400">
-                            <li>Addis Ababa, Ethiopia</li>
-                            <li>+251 900 000 000</li>
-                            <li>info@goalmarketing.com</li>
+                            <li>{CONTACT_INFO.city}</li>
+                            <li>{CONTACT_INFO.phones[0]}</li>
+                            <li>{CONTACT_INFO.email}</li>
                         </ul>
                     </div>
                 </div>

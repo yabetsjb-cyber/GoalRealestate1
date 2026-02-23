@@ -56,5 +56,5 @@ export interface Testimonial {
     role: string;
     comment: string;
     photo: string;
-    is_published: boolean;
+    is_active: boolean;
 }

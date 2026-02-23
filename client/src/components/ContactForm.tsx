@@ -30,7 +30,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ listingId, listingTitle }) =>
         setError('');
 
         try {
-            await api.post('/listings/contact', {
+            await api.post('/listings/contact/', {
                 name,
                 email,
                 phone,

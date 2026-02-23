@@ -21,12 +21,13 @@ export const formatPrice = (price: number | string) => {
 
 export const formatArea = (area: number | string) => {
     if (typeof area === 'number') {
-        return `${Math.round(area * 0.092903).toLocaleString()} m²`;
+        return `${area.toLocaleString()} sqft`;
     }
-    // Check if string is numeric (sqft to m2 conversion)
+    // If numeric string, format with commas and append sqft
     const cleanArea = area.toString().replace(/,/g, '');
     if (!isNaN(Number(cleanArea)) && cleanArea.trim() !== '') {
-        return `${Math.round(Number(cleanArea) * 0.092903).toLocaleString()} m²`;
+        return `${Number(cleanArea).toLocaleString()} sqft`;
     }
+    // Non-numeric (e.g. "500 m²" or "Negotiable") — return as-is
     return area;
 };

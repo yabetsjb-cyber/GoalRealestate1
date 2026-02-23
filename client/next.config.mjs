@@ -21,8 +21,8 @@ const nextConfig = {
             },
             {
                 protocol: 'https',
-                hostname: 'your-production-backend.com',
-                pathname: '/media/**',
+                hostname: 'res.cloudinary.com',
+                pathname: '/**',
             },
         ],
     },

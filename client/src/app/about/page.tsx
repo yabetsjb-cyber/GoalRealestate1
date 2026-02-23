@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { CONTACT_INFO } from '@/lib/constants';
 
 export const metadata: Metadata = {
     title: 'About Us | Goal Marketing',
@@ -60,9 +61,9 @@ export default function AboutPage() {
                     <section className="bg-gray-50 dark:bg-gray-800 p-8 rounded-2xl border border-gray-100 dark:border-gray-700">
                         <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-6">Contact Info</h2>
                         <div className="space-y-4 text-xl text-gray-800 dark:text-gray-200">
-                            <p><strong>Address:</strong> Addis Ababa, Ethiopia</p>
-                            <p><strong>Email:</strong> info@goalmarketing.com</p>
-                            <p><strong>Phone:</strong> +251 900 000 000</p>
+                            <p><strong>Address:</strong> {CONTACT_INFO.address}</p>
+                            <p><strong>Email:</strong> {CONTACT_INFO.email}</p>
+                            <p><strong>Phone:</strong> {CONTACT_INFO.phones[0]}</p>
                         </div>
                     </section>
                 </div>

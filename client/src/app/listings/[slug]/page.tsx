@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import { formatPrice, formatArea } from '@/lib/utils';
+import { CONTACT_INFO } from '@/lib/constants';
 import ContactForm from '@/components/ContactForm';
 import ImageGallery from '@/components/ImageGallery';
 import { serverFetch } from '@/lib/server-fetch';
@@ -106,7 +107,7 @@ export default async function ListingDetailPage({ params }: { params: Promise<{ 
 
                                 <div className="flex flex-col gap-3">
                                     <a
-                                        href={`https://wa.me/251963156112?text=I'm interested in ${listing.title}`}
+                                        href={`https://wa.me/${CONTACT_INFO.whatsappNumber}?text=I'm interested in ${listing.title}`}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="flex items-center justify-center gap-3 bg-blue-600 hover:bg-blue-500 text-white py-4 rounded-2xl font-bold text-md transition-all shadow-lg shadow-blue-600/30 active:scale-95 group"
@@ -119,7 +120,7 @@ export default async function ListingDetailPage({ params }: { params: Promise<{ 
                                     <div className="flex items-center justify-center gap-6 pt-2">
                                         <div className="flex flex-col items-center">
                                             <span className="text-gray-500 text-[10px] font-bold uppercase tracking-widest">Office</span>
-                                            <span className="text-xs font-semibold">+251 963156112</span>
+                                            <span className="text-xs font-semibold">{CONTACT_INFO.phones[2]}</span>
                                         </div>
                                         <div className="w-[1px] h-4 bg-gray-800"></div>
                                         <div className="flex flex-col items-center">
