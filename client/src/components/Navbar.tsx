@@ -32,19 +32,31 @@ const SearchBar = ({ placeholder, className }: { placeholder: string; className?
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
+    const [isSearchOpen, setIsSearchOpen] = useState(false);
 
     const toggleMenu = () => {
         setIsOpen(!isOpen);
+        if (isSearchOpen) setIsSearchOpen(false);
+    };
+
+    const toggleSearch = () => {
+        setIsSearchOpen(!isSearchOpen);
+        if (isOpen) setIsOpen(false);
     };
 
     return (
         <nav className="bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-100 fixed w-full z-50">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-between h-20 items-center">
-                    <div className="flex-shrink-0 flex items-center">
-                        <Link href="/" className="text-lg font-bold tracking-tight text-black">
+                    <div className={`flex-shrink-0 flex items-center transition-opacity duration-300 ${isSearchOpen ? 'w-0 opacity-0 overflow-hidden' : 'w-auto opacity-100'}`}>
+                        <Link href="/" className="text-lg font-bold tracking-tight text-black whitespace-nowrap">
                             Goal Marketing & Property Management
                         </Link>
+                    </div>
+
+                    {/* Mobile Search Input (Visible when toggled) */}
+                    <div className={`lg:hidden flex-1 transition-all duration-300 ${isSearchOpen ? 'opacity-100 px-2' : 'max-w-0 opacity-0 overflow-hidden'}`}>
+                        <SearchBar placeholder="Search properties..." className="w-full" />
                     </div>
 
                     <div className="hidden md:flex flex-1 max-w-lg mx-12">
@@ -66,7 +78,13 @@ const Navbar = () => {
                             Contact Us
                         </Link>
                     </div>
-                    <div className="lg:hidden flex items-center">
+                    <div className="lg:hidden flex items-center space-x-2">
+                        <button
+                            onClick={toggleSearch}
+                            className={`p-2 transition-colors ${isSearchOpen ? 'text-blue-600' : 'text-gray-600 hover:text-blue-600'}`}
+                        >
+                            {isSearchOpen ? <FaTimes size={24} /> : <FaSearch size={24} />}
+                        </button>
                         <button onClick={toggleMenu} className="p-2 text-gray-600 hover:text-blue-600 transition-colors">
                             {isOpen ? <FaTimes size={28} /> : <FaBars size={28} />}
                         </button>
@@ -77,9 +95,6 @@ const Navbar = () => {
             {isOpen && (
                 <div className="lg:hidden bg-white border-b border-gray-100">
                     <div className="px-6 pt-6 pb-12 space-y-4">
-                        <div className="mb-6 md:hidden">
-                            <SearchBar placeholder="Search properties..." />
-                        </div>
                         <Link href="/" onClick={toggleMenu} className="block px-4 py-3 rounded-xl text-lg font-bold text-gray-700 hover:bg-blue-50 hover:text-blue-600">
                             Home
                         </Link>
