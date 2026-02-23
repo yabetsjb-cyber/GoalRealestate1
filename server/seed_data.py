@@ -16,7 +16,6 @@ django.setup()
 # Now import models
 from django.contrib.auth.models import User
 from listings.models import Listing
-from blog.models import BlogPost
 from testimonials.models import Testimonial
 
 from django.core.files import File
@@ -167,42 +166,6 @@ def seed_data():
         if img_content:
             listing.photo_main.save(f"{listing.slug}.jpg", img_content, save=False)
         listing.save()
-
-    # 3. Sample Ethiopian Blog Posts
-    sample_posts = [
-        {
-            "title": "Real Estate Trends in Addis Ababa 2026",
-            "author": "Goal Marketing Team",
-            "content": "Addis Ababa's skyline is changing fast. With new infrastructure projects and a growing middle class, property values in areas like Bole and CMC are expected to rise significantly...",
-            "photo_url": "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80"
-        },
-        {
-            "title": "Guide for Diaspora Buyers",
-            "author": "Abebe Kebede",
-            "content": "Investing back home is a dream for many Ethiopians in the diaspora. This guide covers legal requirements, financing options, and the most promising neighborhoods for investment...",
-            "photo_url": "https://images.unsplash.com/photo-1448630360428-65ff2c0238ff?auto=format&fit=crop&w=800&q=80"
-        },
-        {
-            "title": "Why We Don't Sell What We Don't Believe In",
-            "author": "Founder",
-            "content": "Our motto, 'የማናምንበትን አንሸጥም!', isn't just a slogan. It's our business philosophy. We vet every property for quality, legality, and value before listing it...",
-            "photo_url": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80"
-        }
-    ]
-
-    for item in sample_posts:
-        print(f"Creating blog post: {item['title']}...")
-        post = BlogPost(
-            title=item['title'],
-            slug=slugify(item['title']),
-            author=item['author'],
-            content=item['content'],
-            is_published=True
-        )
-        img_content = get_image_file(item['photo_url'], post.slug)
-        if img_content:
-            post.thumbnail.save(f"{post.slug}.jpg", img_content, save=False)
-        post.save()
 
     # 4. Sample Ethiopian Testimonials
     sample_testimonials = [

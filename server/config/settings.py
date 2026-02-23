@@ -70,7 +70,6 @@ INSTALLED_APPS = [
     'corsheaders',
     # Local apps
     'listings',
-    'blog',
     'testimonials',
 ]
 

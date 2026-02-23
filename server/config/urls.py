@@ -23,7 +23,6 @@ from django.http import JsonResponse
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/listings/', include('listings.urls')),
-    path('api/blog/', include('blog.urls')),
     path('api/testimonials/', include('testimonials.urls')),
     path('health/', lambda request: JsonResponse({'status': 'ok'})),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
