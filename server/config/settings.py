@@ -39,13 +39,12 @@ SECRET_KEY = env('SECRET_KEY')
 DEBUG = env('DEBUG')
 
 ALLOWED_HOSTS = env.list('ALLOWED_HOSTS', default=['localhost', '127.0.0.1'])
-# Always allow Vercel domains for accessibility
-ALLOWED_HOSTS.append('.vercel.app')
-# Add any specific railway domain here if known
-# ALLOWED_HOSTS.append('.up.railway.app')
+# Always allow common hosting domains for convenience
+ALLOWED_HOSTS.extend(['.vercel.app', '.up.railway.app'])
 
-if not DEBUG and ALLOWED_HOSTS == ['localhost', '127.0.0.1']:
-    raise ValueError("ALLOWED_HOSTS must be explicitly set in production! Set it in your .env or environment variables.")
+# Log the hosts for debugging
+print(f"DEBUG: {DEBUG}")
+print(f"ALLOWED_HOSTS: {ALLOWED_HOSTS}")
 
 # CSRF settings for production
 CSRF_TRUSTED_ORIGINS = env.list('CSRF_TRUSTED_ORIGINS', default=[])
