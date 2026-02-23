@@ -58,3 +58,20 @@ The frontend is optimized for deployment on [Vercel](https://vercel.com/).
 - Verify that images (stored in Cloudinary) are displaying correctly.
 - Test the contact form to ensure emails are being sent.
 - Check the admin panel at `https://your-backend.up.railway.app/admin/` to manage properties.
+
+---
+
+## 4. Setting a Custom Admin (Superuser)
+
+To create your own admin account on Railway:
+
+1. **Open Railway Dashboard**: Go to your project.
+2. **Select Backend Service**: Click on your Django service.
+3. **Open Terminal**: Click on the **"Deployment"** tab, find the latest successful deployment, and click the **"Console"** (or Terminal) icon.
+4. **Run the Command**:
+   ```bash
+   python manage.py createsuperuser
+   ```
+5. **Follow Prompts**: Enter your desired username, email, and a secure password.
+
+Once created, you can log in at `https://your-backend.up.railway.app/admin/` with your new credentials.

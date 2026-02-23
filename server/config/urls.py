@@ -26,3 +26,8 @@ urlpatterns = [
     path('api/testimonials/', include('testimonials.urls')),
     path('health/', lambda request: JsonResponse({'status': 'ok'})),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+# Admin Interface Customization
+admin.site.site_header = "Goal Marketing Admin"
+admin.site.site_title = "Goal Marketing & Property Management Portal"
+admin.site.index_title = "Welcome to Goal Marketing Portal"
