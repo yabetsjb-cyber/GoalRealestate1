@@ -26,6 +26,12 @@ The backend is configured to be deployed on [Railway](https://railway.app/).
    - `EMAIL_HOST_PASSWORD`: (Your Gmail App Password)
 3. **Automatic Deployment**: Railway will detect the `railway.json` and `Procfile` in the root directory and build the project using the `start.sh` script.
 
+> [!IMPORTANT]
+> **Environment Variables are Required**:
+> - You **must** set `SECRET_KEY` in the Railway dashboard.
+> - You **must** add a PostgreSQL database to your Railway project to get the `DATABASE_URL` automatically.
+> - Ensure `DEBUG` is set to `False` for production.
+
 ---
 
 ## 2. Frontend Deployment (Vercel)
