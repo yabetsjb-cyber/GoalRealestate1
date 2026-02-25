@@ -30,6 +30,11 @@ class Listing(models.Model):
     home_type = models.CharField(max_length=50, choices=HomeType.choices, default=HomeType.HOUSE)
     sqft = models.CharField(max_length=50)
     open_house = models.BooleanField(default=False)
+    features = models.TextField(
+        blank=True,
+        default='',
+        help_text='Comma-separated list of property features, e.g. "Modern Kitchen, High Ceilings, Secure Parking"'
+    )
     photo_main = models.ImageField(upload_to='photos/%Y/%m/%d/')
     photo_1 = models.ImageField(upload_to='photos/%Y/%m/%d/', blank=True)
     photo_2 = models.ImageField(upload_to='photos/%Y/%m/%d/', blank=True)
@@ -60,7 +65,7 @@ class Contact(models.Model):
     phone = models.CharField(max_length=100)
     message = models.TextField(blank=True)
     contact_date = models.DateTimeField(default=now, blank=True)
-    user_id = models.IntegerField(blank=True)
+    user = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, related_name='contacts')
 
     def __str__(self):
         return self.name

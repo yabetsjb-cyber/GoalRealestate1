@@ -1,7 +1,6 @@
 import { notFound } from 'next/navigation';
 import { formatPrice, formatArea } from '@/lib/utils';
 import { CONTACT_INFO } from '@/lib/constants';
-import ContactForm from '@/components/ContactForm';
 import ImageGallery from '@/components/ImageGallery';
 import { serverFetch } from '@/lib/server-fetch';
 
@@ -73,18 +72,26 @@ export default async function ListingDetailPage({ params }: { params: Promise<{ 
                         ))}
                     </div>
 
-                    {/* Features List (New Section) */}
-                    <div className="space-y-4">
-                        <h3 className="text-lg font-black text-gray-900 uppercase tracking-widest text-[11px]">Property Features</h3>
-                        <div className="grid grid-cols-2 gap-y-3 gap-x-6">
-                            {['Modern Kitchen', 'High Ceilings', 'Natural Light', 'Premium Finishes', 'Secure Parking', 'Storage Space'].map((feature, idx) => (
-                                <div key={idx} className="flex items-center gap-3 text-sm font-semibold text-gray-600">
-                                    <div className="w-1.5 h-1.5 rounded-full bg-blue-500"></div>
-                                    {feature}
+                    {/* Features List */}
+                    {listing.features && listing.features.trim() && (() => {
+                        const featureList = listing.features
+                            .split(',')
+                            .map((f: string) => f.trim())
+                            .filter(Boolean);
+                        return featureList.length > 0 ? (
+                            <div className="space-y-4">
+                                <h3 className="text-lg font-black text-gray-900 uppercase tracking-widest text-[11px]">Property Features</h3>
+                                <div className="grid grid-cols-2 gap-y-3 gap-x-6">
+                                    {featureList.map((feature: string, idx: number) => (
+                                        <div key={idx} className="flex items-center gap-3 text-sm font-semibold text-gray-600">
+                                            <div className="w-1.5 h-1.5 rounded-full bg-blue-500"></div>
+                                            {feature}
+                                        </div>
+                                    ))}
                                 </div>
-                            ))}
-                        </div>
-                    </div>
+                            </div>
+                        ) : null;
+                    })()}
 
                     {/* Description Section */}
                     <div className="space-y-4">

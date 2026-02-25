@@ -63,7 +63,7 @@ class ContactCreateView(APIView):
                 email=data.get('email', 'no-email@provided.com'),
                 phone=data.get('phone') or '',
                 message=data.get('message', ''),
-                user_id=data.get('user_id') or 0
+                user=request.user if request.user.is_authenticated else None,
             )
             contact.save()
             logger.info("Contact saved to database (ID: %s)", contact.id)
@@ -117,11 +117,13 @@ class SearchView(APIView):
         return self.perform_search(request.data)
 
     def perform_search(self, data):
+        from django.db.models import Q, FloatField
+        from django.db.models.functions import Cast
+
         queryset = Listing.objects.select_related('realtor').order_by('-list_date').filter(is_published=True)
 
         keywords = data.get('keywords')
         if keywords:
-            from django.db.models import Q
             queryset = queryset.filter(
                 Q(description__icontains=keywords) |
                 Q(title__icontains=keywords) |
@@ -140,11 +142,25 @@ class SearchView(APIView):
 
         bedrooms = data.get('bedrooms')
         if bedrooms:
-            queryset = queryset.filter(bedrooms__gte=bedrooms)
-            
+            try:
+                bedrooms_num = float(bedrooms)
+                # Cast the CharField to a float so comparison is numeric, not alphabetical
+                queryset = queryset.annotate(
+                    bedrooms_num=Cast('bedrooms', output_field=FloatField())
+                ).filter(bedrooms_num__gte=bedrooms_num)
+            except (ValueError, TypeError):
+                pass  # Ignore invalid bedrooms filter values
+
         price = data.get('price')
         if price:
-            queryset = queryset.filter(price__lte=price)
+            try:
+                price_num = float(str(price).replace(',', ''))
+                # Cast the CharField to a float so comparison is numeric, not alphabetical
+                queryset = queryset.annotate(
+                    price_num=Cast('price', output_field=FloatField())
+                ).filter(price_num__lte=price_num)
+            except (ValueError, TypeError):
+                pass  # Ignore invalid price filter values (e.g. "Negotiable")
 
         home_type = data.get('home_type')
         if home_type:

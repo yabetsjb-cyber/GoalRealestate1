@@ -4,6 +4,32 @@ import { useState, useEffect } from 'react';
 import { FaHeart, FaRegHeart } from 'react-icons/fa';
 import { Listing } from '@/types';
 
+const STORAGE_KEY = 'favorites';
+
+function getFavoriteIds(): number[] {
+    try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]').map((l: Listing) => l.id);
+    } catch {
+        return [];
+    }
+}
+
+function addFavorite(listing: Listing): void {
+    try {
+        const stored: Listing[] = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        if (!stored.find((l) => l.id === listing.id)) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify([...stored, listing]));
+        }
+    } catch { /* ignore */ }
+}
+
+function removeFavorite(listingId: number): void {
+    try {
+        const stored: Listing[] = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stored.filter((l) => l.id !== listingId)));
+    } catch { /* ignore */ }
+}
+
 interface FavoriteButtonProps {
     listing: Listing;
 }
@@ -11,8 +37,19 @@ interface FavoriteButtonProps {
 const FavoriteButton: React.FC<FavoriteButtonProps> = ({ listing }) => {
     const [isFavorite, setIsFavorite] = useState(false);
 
+    // Read from localStorage on mount (after hydration — avoids SSR mismatch)
+    useEffect(() => {
+        setIsFavorite(getFavoriteIds().includes(listing.id));
+    }, [listing.id]);
+
     const toggleFavorite = () => {
-        setIsFavorite(!isFavorite);
+        if (isFavorite) {
+            removeFavorite(listing.id);
+            setIsFavorite(false);
+        } else {
+            addFavorite(listing);
+            setIsFavorite(true);
+        }
     };
 
     return (

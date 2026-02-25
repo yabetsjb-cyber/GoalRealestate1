@@ -14,6 +14,7 @@ export interface Listing {
     home_type: 'House' | 'Apartment' | 'Condo' | 'Townhouse' | 'Land';
     sqft: number | string;
     open_house: boolean;
+    features?: string;
     photo_main: string;
     photo_1?: string;
     photo_2?: string;
@@ -37,17 +38,6 @@ export interface ContactData {
     listing_id: number;
     listing: string;
     user_id?: number;
-}
-
-export interface BlogPost {
-    id: number;
-    title: string;
-    slug: string;
-    thumbnail: string;
-    content: string;
-    author: string;
-    date_created: string;
-    is_published: boolean;
 }
 
 export interface Testimonial {
