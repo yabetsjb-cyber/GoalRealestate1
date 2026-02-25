@@ -94,7 +94,8 @@ def seed_data():
             "bedrooms": 5,
             "bathrooms": 4.5,
             "home_type": "House",
-            "sqft": 4500, # This will be displayed as ~418 m2
+            "sqft": 4500,
+            "features": "Private Garden, High-End Security, Spacious Balconies, Modern Kitchen, Backup Generator, Covered Parking",
             "photo_url": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80"
         },
         {
@@ -108,7 +109,8 @@ def seed_data():
             "bedrooms": 3,
             "bathrooms": 3.0,
             "home_type": "Apartment",
-            "sqft": 2200, # ~204 m2
+            "sqft": 2200,
+            "features": "Modern Kitchen, Gym Access, Backup Generator, City View, 24/7 Security, Elevator",
             "photo_url": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=80"
         },
         {
@@ -122,7 +124,8 @@ def seed_data():
             "bedrooms": 4,
             "bathrooms": 2.5,
             "home_type": "Condo",
-            "sqft": 1800, # ~167 m2
+            "sqft": 1800,
+            "features": "Gated Community, Family Friendly, Close to Schools, Secure Parking, Storage Space, Natural Light",
             "photo_url": "https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&fit=crop&w=1200&q=80"
         },
         {
@@ -136,7 +139,8 @@ def seed_data():
             "bedrooms": 6,
             "bathrooms": 5.0,
             "home_type": "House",
-            "sqft": 6000, # ~557 m2
+            "sqft": 6000,
+            "features": "Large Yard, Hardwood Floors, Multiple Guest Rooms, Staff Quarters, Swimming Pool, High Ceilings",
             "photo_url": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80"
         },
         {
@@ -150,7 +154,8 @@ def seed_data():
             "bedrooms": 4,
             "bathrooms": 3.5,
             "home_type": "House",
-            "sqft": 3500, # ~325 m2
+            "sqft": 3500,
+            "features": "Solar Water Heating, Greywater Recycling, Gated Community, Garden, Rooftop Terrace, Secure Parking",
             "photo_url": "https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?auto=format&fit=crop&w=1200&q=80"
         }
     ]
@@ -171,6 +176,7 @@ def seed_data():
             bathrooms=item['bathrooms'],
             home_type=item['home_type'],
             sqft=item['sqft'],
+            features=item.get('features', ''),
             is_published=True
         )
         img_content = get_image_file(item['photo_url'], listing.slug)
